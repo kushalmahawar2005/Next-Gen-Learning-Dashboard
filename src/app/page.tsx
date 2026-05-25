@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { Course } from "@/types/database";
-import BentoGrid from "@/components/dashboard/BentoGrid";
+import DashboardShell from "@/components/dashboard/DashboardShell";
 import { DashboardSkeleton } from "@/components/ui/SkeletonLoader";
 
 // Force dynamic rendering — always fetch fresh data from Supabase
@@ -19,7 +19,6 @@ async function getCourses(): Promise<Course[]> {
 
     if (error) {
       console.error("Error fetching courses:", error);
-      // Return empty array instead of crashing — table may not exist yet
       return [];
     }
 
@@ -33,7 +32,7 @@ async function getCourses(): Promise<Course[]> {
 async function DashboardContent() {
   const courses = await getCourses();
 
-  return <BentoGrid courses={courses} />;
+  return <DashboardShell courses={courses} />;
 }
 
 export default function DashboardPage() {

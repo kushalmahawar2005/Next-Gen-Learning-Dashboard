@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Sidebar from "@/components/sidebar/Sidebar";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,19 +22,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased dark`}>
-      <body className="relative min-h-full bg-[#06060a] text-white">
-        <div className="flex min-h-screen">
-          {/* Desktop / Tablet Sidebar */}
-          <Sidebar />
-
-          {/* Main Content Area */}
-          <main className="relative z-10 flex-1 px-4 py-6 pb-24 md:px-8 md:py-8 md:pb-8">
-            {children}
-          </main>
-        </div>
-
-        {/* Mobile Bottom Navigation */}
-        <Sidebar isMobile />
+      <body className="relative min-h-full bg-[#050505] text-white">
+        {children}
       </body>
     </html>
   );

@@ -19,7 +19,7 @@ export default function Error({
         transition={{ duration: 0.5 }}
       >
         <motion.div
-          className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/10 border border-red-500/20"
+          className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/[0.04] border border-white/[0.06]"
           animate={{
             scale: [1, 1.05, 1],
           }}
@@ -29,19 +29,19 @@ export default function Error({
             ease: "easeInOut",
           }}
         >
-          <AlertTriangle className="h-8 w-8 text-red-400" />
+          <AlertTriangle className="h-8 w-8 text-white/40" />
         </motion.div>
 
-        <h2 className="mb-2 text-2xl font-bold text-white">
+        <h2 className="mb-2 text-2xl font-bold text-white/90">
           Something went wrong
         </h2>
-        <p className="mb-6 text-sm text-white/50">
+        <p className="mb-6 text-sm text-white/35">
           {error.message || "Failed to load dashboard data. Please check your database connection and try again."}
         </p>
 
         <button
           onClick={reset}
-          className="group flex items-center gap-2 rounded-xl bg-white/[0.06] border border-white/[0.08] px-6 py-3 text-sm font-medium text-white transition-all hover:bg-white/[0.1] hover:border-white/[0.15]"
+          className="group flex items-center gap-2 rounded-xl bg-white/[0.05] border border-white/[0.06] px-6 py-3 text-sm font-medium text-white/70 transition-all hover:bg-white/[0.08] hover:border-white/[0.1]"
         >
           <RefreshCw className="h-4 w-4 transition-transform group-hover:rotate-180" />
           Try again

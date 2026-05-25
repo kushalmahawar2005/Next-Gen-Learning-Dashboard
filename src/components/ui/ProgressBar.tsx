@@ -9,7 +9,7 @@ interface ProgressBarProps {
 
 export default function ProgressBar({ progress, delay = 0 }: ProgressBarProps) {
   return (
-    <div className="relative h-2 w-full overflow-hidden rounded-full bg-white/[0.06]">
+    <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
       <motion.div
         className="absolute inset-y-0 left-0 rounded-full"
         initial={{ width: '0%' }}
@@ -20,10 +20,8 @@ export default function ProgressBar({ progress, delay = 0 }: ProgressBarProps) {
           ease: [0.21, 0.47, 0.32, 0.98],
         }}
       >
-        {/* Gradient fill */}
-        <div className="h-full w-full rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-cyan-400" />
-        {/* Glow effect */}
-        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-cyan-400 blur-sm opacity-60" />
+        <div className="h-full w-full rounded-full bg-gradient-to-r from-white/60 to-white/90" />
+        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-white/40 to-white/70 blur-sm opacity-50" />
       </motion.div>
     </div>
   );
